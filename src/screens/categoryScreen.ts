@@ -1,4 +1,5 @@
 import { renderStartScreen } from './startScreen';
+import { openDifficultyScreen } from './difficultyScreen';
 
 export function renderCategoryScreen() {
     document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
@@ -18,16 +19,13 @@ export function renderCategoryScreen() {
         document.querySelectorAll<HTMLButtonElement>('#category-button-container .category-button').forEach((button, index) => {
             button.addEventListener('click', () => {
                 const selectedCategory = animalCategories[index];
-                console.log('Ausgewählte Kategorie: ', selectedCategory);
+               openDifficultyScreen(selectedCategory);
             });
         })
     }
 
     document.getElementById('back-button')?.addEventListener('click', renderStartScreen);
 }
-
-
-
 
 const animalCategories: string[] = [
     "Vögel",
